@@ -1,0 +1,1162 @@
+/* =====================================================
+   MEMORIES PAGE
+   Mobile First
+===================================================== */
+
+/* =====================================================
+   GOOGLE FONT
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap');
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Cairo',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:
+    linear-gradient(
+        180deg,
+        #120018 0%,
+        #1b0431 20%,
+        #2d0b45 45%,
+        #431061 70%,
+        #120018 100%
+    );
+
+    color:#fff;
+
+    overflow-x:hidden;
+
+    min-height:100vh;
+
+    position:relative;
+
+}
+
+/* =====================================================
+   Animated Background
+===================================================== */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    width:420px;
+
+    height:420px;
+
+    border-radius:50%;
+
+    background:#ff5ca8;
+
+    filter:blur(170px);
+
+    top:-180px;
+
+    left:-180px;
+
+    opacity:.22;
+
+    z-index:-2;
+
+}
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    width:460px;
+
+    height:460px;
+
+    border-radius:50%;
+
+    background:#7b61ff;
+
+    filter:blur(180px);
+
+    bottom:-220px;
+
+    right:-180px;
+
+    opacity:.22;
+
+    z-index:-2;
+
+}
+
+/* =====================================================
+   Floating Stars
+===================================================== */
+
+#stars{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:-1;
+
+}
+
+.star{
+
+    position:absolute;
+
+    background:#fff;
+
+    border-radius:50%;
+
+    animation:twinkle infinite alternate;
+
+}
+
+@keyframes twinkle{
+
+    from{
+
+        opacity:.2;
+
+        transform:scale(.7);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1.4);
+
+    }
+
+}
+
+/* =====================================================
+   Floating Hearts
+===================================================== */
+
+#hearts-container{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:-1;
+
+}
+
+.floating-heart{
+
+    position:absolute;
+
+    bottom:-40px;
+
+    animation:heartFloat linear forwards;
+
+    user-select:none;
+
+}
+
+@keyframes heartFloat{
+
+    from{
+
+        transform:
+        translateY(0)
+        scale(.8)
+        rotate(0deg);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:.25;
+
+    }
+
+    80%{
+
+        opacity:.2;
+
+    }
+
+    to{
+
+        transform:
+        translateY(-120vh)
+        scale(1.5)
+        rotate(360deg);
+
+        opacity:0;
+
+    }
+
+}
+
+/* =====================================================
+   Main Container
+===================================================== */
+
+#memoriesContainer{
+
+    width:100%;
+
+    max-width:900px;
+
+    margin:auto;
+
+    padding:24px 18px 80px;
+
+}
+
+/* =====================================================
+   Hero Section
+===================================================== */
+
+.hero{
+
+    text-align:center;
+
+    padding:70px 15px 50px;
+
+}
+
+.hero h1{
+
+    font-size:42px;
+
+    font-weight:800;
+
+    color:#fff;
+
+    margin-bottom:18px;
+
+    text-shadow:
+    0 0 25px rgba(255,255,255,.15);
+
+}
+
+.hero p{
+
+    font-size:17px;
+
+    line-height:2;
+
+    color:#f5dff3;
+
+    max-width:650px;
+
+    margin:auto;
+
+}
+
+/* =====================================================
+   Scroll Down
+===================================================== */
+
+.scroll-indicator{
+
+    margin-top:45px;
+
+    display:flex;
+
+    justify-content:center;
+
+    animation:scrollMove 1.6s infinite;
+
+}
+
+.scroll-indicator span{
+
+    font-size:34px;
+
+    color:#ffd6ef;
+
+}
+
+@keyframes scrollMove{
+
+    0%{
+
+        transform:translateY(0);
+
+        opacity:.4;
+
+    }
+
+    50%{
+
+        transform:translateY(12px);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+        opacity:.4;
+
+    }
+
+}
+
+
+
+
+/* =====================================================
+   STORY TIMELINE
+===================================================== */
+
+#storyTimeline{
+
+    position:relative;
+
+    margin-top:40px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:50px;
+
+}
+
+/* =====================================================
+   Memory Block
+===================================================== */
+
+.memory-block{
+
+    position:relative;
+
+    padding-right:35px;
+
+}
+
+/* الخط الرأسي */
+
+.memory-line{
+
+    position:absolute;
+
+    top:0;
+
+    right:12px;
+
+    width:3px;
+
+    height:100%;
+
+    background:linear-gradient(
+        to bottom,
+        rgba(255,255,255,.4),
+        rgba(255,255,255,.08)
+    );
+
+    border-radius:10px;
+
+}
+
+/* الدائرة */
+
+.memory-dot{
+
+    position:absolute;
+
+    right:2px;
+
+    top:25px;
+
+    width:22px;
+
+    height:22px;
+
+    border-radius:50%;
+
+    background:#ff6db3;
+
+    border:4px solid rgba(255,255,255,.18);
+
+    box-shadow:
+        0 0 18px rgba(255,109,179,.6);
+
+}
+
+/* =====================================================
+   Memory Card
+===================================================== */
+
+.memory-card{
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:26px;
+
+    padding:25px;
+
+    box-shadow:
+
+        0 12px 35px rgba(0,0,0,.22);
+
+    transition:
+
+        transform .35s,
+
+        box-shadow .35s;
+
+}
+
+.memory-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:
+
+        0 20px 45px rgba(0,0,0,.32);
+
+}
+
+/* =====================================================
+   Chapter
+===================================================== */
+
+.chapter{
+
+    display:inline-block;
+
+    margin-bottom:12px;
+
+    color:#ffcde7;
+
+    font-size:13px;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+}
+
+/* =====================================================
+   Title
+===================================================== */
+
+.memory-card h2{
+
+    font-size:28px;
+
+    color:white;
+
+    margin-bottom:10px;
+
+}
+
+/* =====================================================
+   Date
+===================================================== */
+
+.memory-date{
+
+    display:block;
+
+    margin-bottom:18px;
+
+    color:#ffbddd;
+
+    font-size:14px;
+
+}
+
+/* =====================================================
+   Paragraph
+===================================================== */
+
+.memory-card p{
+
+    color:#f7edf4;
+
+    line-height:2;
+
+    font-size:16px;
+
+}
+
+/* =====================================================
+   Reveal Animation
+===================================================== */
+
+.reveal{
+
+    opacity:0;
+
+    transform:
+
+        translateY(50px);
+
+    transition:
+
+        opacity .8s ease,
+
+        transform .8s ease;
+
+}
+
+.reveal.active{
+
+    opacity:1;
+
+    transform:
+
+        translateY(0);
+
+}
+
+/* =====================================================
+   Mobile
+===================================================== */
+
+@media(max-width:480px){
+
+    .memory-card{
+
+        padding:20px;
+
+    }
+
+    .memory-card h2{
+
+        font-size:23px;
+
+    }
+
+    .memory-card p{
+
+        font-size:15px;
+
+    }
+
+    .memory-block{
+
+        padding-right:28px;
+
+    }
+
+}
+
+
+
+
+/* =====================================================
+   FULL WIDTH IMAGE
+===================================================== */
+
+.full-image{
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:28px;
+
+    margin:15px 0;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    box-shadow:
+        0 18px 45px rgba(0,0,0,.28);
+
+}
+
+.full-image img{
+
+    width:100%;
+
+    display:block;
+
+    object-fit:cover;
+
+    transition:
+        transform .8s ease,
+        filter .8s ease;
+
+}
+
+.full-image:hover img{
+
+    transform:scale(1.06);
+
+    filter:brightness(.88);
+
+}
+
+.image-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    align-items:flex-end;
+
+    padding:25px;
+
+    background:linear-gradient(
+        transparent,
+        rgba(0,0,0,.65)
+    );
+
+}
+
+.image-overlay h2{
+
+    color:white;
+
+    font-size:24px;
+
+    line-height:1.6;
+
+    text-shadow:
+        0 4px 15px rgba(0,0,0,.5);
+
+}
+
+/* =====================================================
+   MEMORY VIDEO
+===================================================== */
+
+.memory-video{
+
+    overflow:hidden;
+
+    border-radius:26px;
+
+    border:1px solid rgba(255,255,255,.12);
+
+    background:rgba(255,255,255,.05);
+
+    box-shadow:
+        0 18px 45px rgba(0,0,0,.25);
+
+}
+
+.memory-video video{
+
+    width:100%;
+
+    display:block;
+
+}
+
+/* =====================================================
+   QUOTE BOX
+===================================================== */
+
+.quote-box{
+
+    padding:35px 25px;
+
+    text-align:center;
+
+    border-radius:28px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(16px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+}
+
+.quote-box span{
+
+    font-size:42px;
+
+    display:block;
+
+    margin-bottom:15px;
+
+}
+
+.quote-box h2{
+
+    font-size:24px;
+
+    line-height:1.8;
+
+    color:#fff;
+
+    font-weight:700;
+
+}
+
+/* =====================================================
+   GALLERY
+===================================================== */
+
+.memory-gallery{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:15px;
+
+}
+
+.memory-gallery img{
+
+    width:100%;
+
+    aspect-ratio:1/1;
+
+    object-fit:cover;
+
+    border-radius:22px;
+
+    transition:
+        transform .4s,
+        filter .4s;
+
+    border:1px solid rgba(255,255,255,.12);
+
+    box-shadow:
+        0 10px 28px rgba(0,0,0,.22);
+
+}
+
+.memory-gallery img:hover{
+
+    transform:scale(1.05);
+
+    filter:brightness(1.05);
+
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:480px){
+
+    .image-overlay h2{
+
+        font-size:20px;
+
+    }
+
+    .quote-box{
+
+        padding:28px 18px;
+
+    }
+
+    .quote-box h2{
+
+        font-size:20px;
+
+    }
+
+    .memory-gallery{
+
+        gap:10px;
+
+    }
+
+}
+
+
+/* =====================================================
+   FINAL LETTER
+===================================================== */
+
+.final-letter{
+
+    margin-top:50px;
+
+    padding:35px 28px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:30px;
+
+    text-align:center;
+
+    box-shadow:
+        0 18px 45px rgba(0,0,0,.25);
+
+}
+
+.final-letter h2{
+
+    font-size:30px;
+
+    margin-bottom:20px;
+
+    color:#ffffff;
+
+}
+
+.final-letter p{
+
+    font-size:17px;
+
+    line-height:2.1;
+
+    color:#f7e8f4;
+
+}
+
+/* =====================================================
+   CONTINUE BUTTON
+===================================================== */
+
+.continue-section{
+
+    margin-top:45px;
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+#continueJourney{
+
+    position:relative;
+
+    overflow:hidden;
+
+    width:100%;
+
+    max-width:360px;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:60px;
+
+    background:linear-gradient(
+        135deg,
+        #ff5ca8,
+        #ff8ec8
+    );
+
+    color:#fff;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:
+        transform .3s,
+        box-shadow .3s;
+
+    box-shadow:
+        0 15px 35px rgba(255,92,168,.35);
+
+}
+
+#continueJourney:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 20px 45px rgba(255,92,168,.5);
+
+}
+
+#continueJourney:active{
+
+    transform:scale(.97);
+
+}
+
+#continueJourney::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:45%;
+
+    height:100%;
+
+    background:linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        rgba(255,255,255,.65),
+
+        transparent
+
+    );
+
+    transform:skewX(-25deg);
+
+    animation:buttonShine 4s infinite;
+
+}
+
+@keyframes buttonShine{
+
+    from{
+
+        left:-120%;
+
+    }
+
+    to{
+
+        left:160%;
+
+    }
+
+}
+
+/* =====================================================
+   SCROLLBAR
+===================================================== */
+
+::-webkit-scrollbar{
+
+    width:7px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#17031f;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#ff79bc;
+
+    border-radius:20px;
+
+}
+
+/* =====================================================
+   SMOOTH ANIMATIONS
+===================================================== */
+
+.fade-up{
+
+    animation:fadeUp .8s ease forwards;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+.zoom-in{
+
+    animation:zoomIn .8s ease forwards;
+
+}
+
+@keyframes zoomIn{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            scale(.9);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            scale(1);
+
+    }
+
+}
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width:768px){
+
+    #memoriesContainer{
+
+        padding:20px 15px 60px;
+
+    }
+
+    .hero{
+
+        padding-top:50px;
+
+    }
+
+    .hero h1{
+
+        font-size:34px;
+
+    }
+
+    .hero p{
+
+        font-size:15px;
+
+    }
+
+    .final-letter{
+
+        padding:28px 22px;
+
+    }
+
+    .final-letter h2{
+
+        font-size:25px;
+
+    }
+
+    .final-letter p{
+
+        font-size:15px;
+
+    }
+
+}
+
+@media (max-width:480px){
+
+    .hero h1{
+
+        font-size:30px;
+
+    }
+
+    .hero p{
+
+        font-size:14px;
+
+        line-height:1.9;
+
+    }
+
+    .image-overlay{
+
+        padding:18px;
+
+    }
+
+    .image-overlay h2{
+
+        font-size:18px;
+
+    }
+
+    #continueJourney{
+
+        font-size:17px;
+
+        padding:16px;
+
+    }
+
+}
+
+/* =====================================================
+   PERFORMANCE
+===================================================== */
+
+img,
+video{
+
+    max-width:100%;
+
+    height:auto;
+
+}
+
+button{
+
+    -webkit-tap-highlight-color:transparent;
+
+}
+
+html{
+
+    scroll-padding-top:20px;
+
+}
+

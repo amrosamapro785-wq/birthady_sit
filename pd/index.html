@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <!-- ==========================
+         Basic Meta
+    =========================== -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color"
+          content="#6f2dbd">
+
+    <meta name="description"
+          content="Birthday Surprise Website ❤️">
+
+    <meta name="color-scheme"
+          content="dark">
+
+    <meta name="apple-mobile-web-app-capable"
+          content="yes">
+
+    <meta name="apple-mobile-web-app-status-bar-style"
+          content="black-translucent">
+
+    <meta name="format-detection"
+          content="telephone=no">
+
+    <title>Happy Birthday ❤️</title>
+
+    <!-- ==========================
+         Fonts
+    =========================== -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- ==========================
+         Favicon
+    =========================== -->
+
+    <link rel="icon"
+          href="assets/icons/heart.png"
+          type="image/png">
+
+    <!-- ==========================
+         CSS
+    =========================== -->
+
+    <link rel="stylesheet"
+          href="css/css/style.css">
+
+</head>
+
+<body>
+
+<!-- ==========================================
+     CINEMATIC INTRO
+=========================================== -->
+
+<div id="cinematicIntro">
+
+    <div id="stars"></div>
+
+    <div class="intro-overlay"></div>
+
+    <div class="intro-content">
+
+        <h1 id="introTitle"></h1>
+
+        <p id="introText"></p>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==========================================
+     FLOATING HEARTS
+=========================================== -->
+
+<div id="hearts-container"></div>
+
+
+
+<!-- ==========================================
+     BACKGROUND MUSIC
+=========================================== -->
+
+<audio id="bgMusic"
+       preload="none"
+       loop>
+
+    <source
+        src="assets/music/birthday.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+
+
+<!-- ==========================================
+     MUSIC BUTTON
+=========================================== -->
+
+<button
+    id="musicBtn"
+    type="button"
+    aria-label="تشغيل الموسيقى"
+    title="تشغيل الموسيقى">
+
+    🔇
+
+</button>
+
+
+
+<!-- ==========================================
+     LOADING SCREEN
+=========================================== -->
+
+<div id="loading-screen">
+
+    <div class="loader-box">
+
+        <div class="heart-loader"></div>
+
+        <h2>
+
+            جاري تجهيز مفاجأة صغيرة...
+
+        </h2>
+
+        <p>
+
+            انتظر لحظات ❤️
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==========================================
+     OPENING SCREEN
+=========================================== -->
+
+<div id="opening-screen">
+
+    <div class="opening-content">
+
+        <h1>
+
+            وأخيرًا...
+
+        </h1>
+
+        <p>
+
+            جه اليوم اللي كنت مستنيه ❤️
+
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==========================================
+     MAIN WEBSITE
+=========================================== -->
+
+<main id="website"
+      class="hidden-site">
+
+    <section class="glass-card">
+
+        <!-- ==========================
+             Header
+        =========================== -->
+
+        <header class="hero-header">
+
+            <p class="small-title">
+
+                مفاجأة بسيطة ليكي ❤️
+
+            </p>
+
+            <h1 class="main-title">
+
+                Happy Birthday
+
+            </h1>
+
+            <p class="description">
+
+                فيه يوم واحد في السنة...
+                اليوم اللي بحاول أخليه مختلف عن أي يوم فات.
+
+                <br><br>
+
+                استني شوية...
+                وكل حاجة هتبدأ في وقتها ❤️
+
+            </p>
+
+        </header>
+
+
+
+        <!-- ==========================
+             COUNTDOWN
+        =========================== -->
+
+        <section class="countdown-section">
+
+            <div class="countdown">
+
+                <div class="time-box">
+
+                    <span id="days">00</span>
+
+                    <small>يوم</small>
+
+                </div>
+
+                <div class="time-box">
+
+                    <span id="hours">00</span>
+
+                    <small>ساعة</small>
+
+                </div>
+
+                <div class="time-box">
+
+                    <span id="minutes">00</span>
+
+                    <small>دقيقة</small>
+
+                </div>
+
+                <div class="time-box">
+
+                    <span id="seconds">00</span>
+
+                    <small>ثانية</small>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- ==========================
+             Romantic Message
+        =========================== -->
+
+        <section class="message-section">
+
+            <div class="message-box">
+
+                <h2>
+
+                    في انتظار اليوم المميز... ❤️
+
+                </h2>
+
+                <p>
+
+                    يمكن الموقع ده عبارة عن أكواد...
+                    لكن كل كلمة فيه، وكل صورة، وكل ذكرى...
+                    معمولين مخصوص علشان يرسموا ابتسامة على وشك.
+
+                    <br><br>
+
+                    لسه البداية...
+                    وأجمل جزء في الرحلة لسه مجاش.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================
+             Start Button
+        =========================== -->
+
+        <section class="button-section">
+
+            <button
+                id="startJourney"
+                type="button"
+                disabled>
+
+                في انتظار اليوم الموعود ❤️
+
+            </button>
+
+        </section>
+
+    </section>
+
+</main>
+
+
+
+<!-- ==========================================
+     JavaScript Files
+=========================================== -->
+
+<script src="js/main.js"></script>
+
+<script src="js/conutdown.js"></script>
+
+
+</body>
+
+</html>
